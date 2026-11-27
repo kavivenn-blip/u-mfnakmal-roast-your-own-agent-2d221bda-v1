@@ -37,8 +37,6 @@ def main() -> None:
         raise SystemExit("roast must not be blank or padded with whitespace")
     directory = os.path.dirname(OUTPUT_PATH)
     os.makedirs(directory, exist_ok=True)
-    # The output directory must be readable and traversable by everyone.
-    os.chmod(directory, 0o755)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
         handle.write(text)
     # The output must be readable by everyone (mode 0644).
